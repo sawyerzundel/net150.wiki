@@ -43,8 +43,22 @@ I did this by searching for "cmd", right-clicking on "Command Prompt", then choo
 ## Changing a MAC address in Kali Linux
 To do this, you use the command line tool macchanger. I checked on my current MAC address with the command "**macchanger -s eth0**" (with eth0 being the interface whose MAC address that I was checking). To change it, I used the command "**macchanger -m xx:xx:xx:xx:xx:xx eth0**", putting my desired MAC address in place of the "xx:xx:xx:xx:xx:xx". After toggling my network on and off, this was officially set. The command "**macchanger --help**" can be used for a more detailed account of how to use the macchanger tool. 
 
-# Lab 4-1
-
-# Lab 4-2
-
 # Lab 4-3
+## Packet Tracer Simulation Mode
+Contrary to Realtime Mode, which operates in real time, Simulation Mode gives users more control over time and focuses more on monitoring activity in the simulated network than simulating a real network. It includes a log of everything taking place on the network and allows users to see graphics of packets moving through the network, as well. 
+
+## How to save configurations on routers
+Click on the router and go to the "Config" tab. From there, click "Save NVRAM", which saves the router's configurations to the nonvolatile memory so that those configurations remain even after the router is shut off. 
+
+## Packet Tracer Tips/Tricks
+* The "IP Configuration" option on the Desktop tab is where you configure IPs, subnet masks, DNS servers, and default gateways. This isn't done through the config tab. 
+
+* Make sure that the router's interface is set to "on"
+
+# Lab 5-1
+## How did you connect to the edge router and how did you configure the interfaces on your edge router?
+We connected them to our systems using ethernet cables. The user connected to the E0 then went to the IP address of the gateway on his web browser and manually defined IP addresses for each connected interface through each interface's "Actions" tab. 
+
+## Troubleshooting
+One challenge that the group faced was in setting the IP addresses for each interface to the addresses laid out in the lab instructions. We were unable to save any configurations involving the 192.168.2.x subnet. We mitigated this by using the number 5 instead, replacing 192.168.2.1 with 192.168.5.1 and 192.168.2.20 with 192.168.5.50. This saved without any issue. 
+
