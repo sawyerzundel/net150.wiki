@@ -62,3 +62,34 @@ We connected them to our systems using ethernet cables. The user connected to th
 ## Troubleshooting
 One challenge that the group faced was in setting the IP addresses for each interface to the addresses laid out in the lab instructions. We were unable to save any configurations involving the 192.168.2.x subnet. We mitigated this by using the number 5 instead, replacing 192.168.2.1 with 192.168.5.1 and 192.168.2.20 with 192.168.5.50. This saved without any issue. 
 
+# Static Routing
+For networks that aren't directly connected to a router's interface, a routing table needs to be set up so that each router has instructions for reaching other networks. To do this, you have to go into each router and type the following commands:
+`enable`
+`config terminal`
+`ip route xxx.xxx.xxx.xxx yyy.yyy.yyy.yyy zzz.zzz.zzz.zzz`
+
+In the IP route command, the first IP address (marked with x's) is the network address of the network being added to the routing table. The 2nd set of octets (marked with y's) is the subnet mask of that network. Finally, the 3rd set (marked with z's) is the IP address of the Next Hop, or which tells the router where to send any packets intended to reach that network. From here, the `ip route xxx.xxx.xxx.xxx yyy.yyy.yyy.yyy zzz.zzz.zzz.zzz` must be entered for every network that isn't directly connected to the router. Then, the whole sequence of commands needs to be applied to all of the routers in the network. While this is an effective method for small networks, the amount of steps needed grows exponentially as more subnets are added. 
+
+To view a router's routing table, simply type `show ip route` in the router's CLI, and a table of all of the connected networks, as well as how they're connected, will show. 
+
+# Dynamic Routing (RIPv2)
+Ideal for larger networks where static routing is an unrealistic task, dynamic routing allows the routers to calculate their own routes between networks and automate the process of them sharing information about their subnets with each other. The Routing Information Protocol (RIP) is a dynamic protocol that allows each router to send information about the networks that it's connected to to all of the routers on the network, allowing them to build up tables about how they can reach other networks. To configure routers with the newest version of RIP (RIPv2), go into the router CLI and type in the following series of commands:
+
+`enable`
+`config terminal`
+`router rip`
+`version 2`
+`network xxx.xxx.xxx.xxx`
+
+For the final command, enter the network address of a network that's directly connected to the router, and repeat this step for all other networks that are directly connected. Once this has been configured for all of the routers, they automatically share their connections with each other so that the routes don't have to be configured manually anymore. You can see these automatically-build routing tables with the command `show ip route`. On PacketTracer, you can view the RIP routing tables of any router by going to "RIP" section of the config tab of the router. Here you may notice that some of the network addresses look different than those entered into the terminal, but this is just taking into account the class of different private IP ranges. 
+
+# VLAN Configuration
+VLANs allow multiple physical LANs to behave as though they are on the same LAN. To configure systems on a VLAN, you start by addressing the systems by their logical lan, so even if they are on the same switch they can be given different network addresses. The VLAN Database on the switch is configured so that the switch is aware of each VLAN connected to it. The individual systems are connected through Access Ports, and other switches containing multiple VLANs are connected through Trunk Ports. This allows systems on any single VLAN to communicate with each other.
+
+For communication between VLANs, a Router configured with Router on a Stick is needed. One of the switches needs a trunk connection to the router, and on that switch, the following commands should be entered:
+`enable`
+`config terminal`
+`interface FastEthernet0/4` (or whichever interface it's communicating with the router on)
+`switchport trunk native vlan 10`
+`switchport nonnegotiate`
+`exit`
